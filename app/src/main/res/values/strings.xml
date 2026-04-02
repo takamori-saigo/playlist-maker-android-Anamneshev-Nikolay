@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">Yandex</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="dark_theme">Темная тема</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="write_to_support">Написать в поддержку</string>
+    <string name="user_agreement">Пользовательское соглашение</string>
+
+    <string name="email_address">lavrinovich990@mail.ru</string> <!-- ⬅️ Замените на ваш email -->
+    <string name="email_subject">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
+    <string name="email_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+
+    <string name="offer_url">https://practicum.yandex.ru/</string>
 </resources>
