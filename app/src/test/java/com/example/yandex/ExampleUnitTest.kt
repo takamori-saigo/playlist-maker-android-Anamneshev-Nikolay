@@ -1,4 +1,4 @@
-package com.example.colya
+package com.example.yandex
 
 import org.junit.Test
 

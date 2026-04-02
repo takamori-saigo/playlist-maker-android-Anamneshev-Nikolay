@@ -19,6 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Colya"
+rootProject.name = "Yandex"
 include(":app")
- 
