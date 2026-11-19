@@ -23,3 +23,9 @@
 - Навигация на Compose: `NavHost`, `NavController`, enum `Screen`, класс `PlaylistHost`
 - Главный экран с меню, экран настроек
 - Экран «Плейлисты» с `FloatingActionButton`, экран создания плейлиста
+
+### Спринт 8
+- `DatabaseMock` на `StateFlow`, репозитории с `CoroutineDispatcher`
+- Экран поиска с debounce и лоадером, история поиска
+- Экран трека: «Избранное» и добавление в плейлист через `ModalBottomSheet`
+- Экран «Избранное»
