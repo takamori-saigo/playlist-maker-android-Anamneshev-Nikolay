@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.playlistmaker.ui.favorites.FavoritesScreen
 import com.example.playlistmaker.ui.main.MainScreen
+import com.example.playlistmaker.ui.playlist.PlaylistScreen
 import com.example.playlistmaker.ui.playlists.NewPlaylistScreen
 import com.example.playlistmaker.ui.playlists.PlaylistsScreen
 import com.example.playlistmaker.ui.search.SearchScreen
@@ -25,9 +26,11 @@ enum class Screen(val route: String) {
     FAVORITES("favorites"),
     SETTINGS("settings"),
     TRACK("track/{$ARG_TRACK_ID}"),
+    PLAYLIST("playlist/{$ARG_PLAYLIST_ID}"),
 }
 
 private const val ARG_TRACK_ID = "trackId"
+private const val ARG_PLAYLIST_ID = "playlistId"
 
 /** Вся навигация приложения собрана здесь. */
 @Composable
@@ -36,6 +39,7 @@ fun PlaylistHost(navController: NavHostController) {
     fun navigateTo(screen: Screen) = navController.navigate(screen.route)
     fun navigateBack() { navController.popBackStack() }
     fun navigateToTrack(trackId: Long) = navController.navigate("track/$trackId")
+    fun navigateToPlaylist(playlistId: Int) = navController.navigate("playlist/$playlistId")
 
     NavHost(navController = navController, startDestination = Screen.MAIN.route) {
 
@@ -73,7 +77,7 @@ fun PlaylistHost(navController: NavHostController) {
                 viewModel = koinViewModel(),
                 addNewPlaylist = { navigateTo(Screen.NEW_PLAYLIST) },
                 navigateBack = ::navigateBack,
-                navigateToPlaylist = {},
+                navigateToPlaylist = ::navigateToPlaylist,
             )
         }
 
@@ -84,6 +88,17 @@ fun PlaylistHost(navController: NavHostController) {
             )
         }
 
+        composable(
+            route = Screen.PLAYLIST.route,
+            arguments = listOf(navArgument(ARG_PLAYLIST_ID) { type = NavType.IntType }),
+        ) { entry ->
+            val playlistId = entry.arguments?.getInt(ARG_PLAYLIST_ID) ?: return@composable
+            PlaylistScreen(
+                viewModel = koinViewModel(parameters = { parametersOf(playlistId) }),
+                navigateBack = ::navigateBack,
+                navigateToTrack = ::navigateToTrack,
+            )
+        }
 
         composable(Screen.FAVORITES.route) {
             FavoritesScreen(

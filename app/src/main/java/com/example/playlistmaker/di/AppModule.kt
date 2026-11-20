@@ -7,6 +7,7 @@ import com.example.playlistmaker.data.repository.TracksRepositoryImpl
 import com.example.playlistmaker.domain.repository.PlaylistsRepository
 import com.example.playlistmaker.domain.repository.TracksRepository
 import com.example.playlistmaker.ui.favorites.FavoritesViewModel
+import com.example.playlistmaker.ui.playlist.PlaylistViewModel
 import com.example.playlistmaker.ui.playlists.NewPlaylistViewModel
 import com.example.playlistmaker.ui.playlists.PlaylistsViewModel
 import com.example.playlistmaker.ui.search.SearchViewModel
@@ -40,4 +41,5 @@ val viewModelModule = module {
     viewModel { FavoritesViewModel(get()) }
     // параметры (id) передаются из навигации через parametersOf(...)
     viewModel { (trackId: Long) -> TrackDetailsViewModel(trackId, get(), get()) }
+    viewModel { (playlistId: Int) -> PlaylistViewModel(playlistId, get()) }
 }
